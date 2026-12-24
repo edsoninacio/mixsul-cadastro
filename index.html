@@ -717,7 +717,7 @@
 
 <script>
 const SUPA_URL = 'https://gaehkgshveusnirskmwg.supabase.co';
-const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdhZWhrZ3NodmV1c25pcnNrbXdnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYwNTA4MTIsImV4cCI6MjA5MTYyNjgxMn0.Ar7aiBXil-YDwmScqy-cSCl1-APmP5FG6itC9t-_92c';
+const SUPA_KEY = 'sb_publishable_Lc1lTreYA8mmI0DGUHhFLA_KkfKjqAB';
 const WF2 = 'https://edson1977.app.n8n.cloud/webhook/mixsul-precificacao';
 const WF3 = 'https://edson1977.app.n8n.cloud/webhook/mixsul-cadastro';
 const WF4 = 'https://edson1977.app.n8n.cloud/webhook/mixsul-foto';
@@ -760,7 +760,7 @@ async function fazerLogin() {
   try {
     const res = await fetch(`${SUPA_URL}/rest/v1/rpc/login_usuario`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'apikey': SUPA_KEY, 'Authorization': `Bearer ${SUPA_KEY}` },
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPA_KEY },
       body: JSON.stringify({ p_email: email, p_senha: senha })
     });
     const data = await res.json();
@@ -956,7 +956,7 @@ async function autorizarMargem() {
   try {
     const res = await fetch(`${SUPA_URL}/rest/v1/rpc/autorizar_margem2`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'apikey': SUPA_KEY, 'Authorization': `Bearer ${SUPA_KEY}` },
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPA_KEY },
       body: JSON.stringify({ p_email: email, p_senha: senha })
     });
     const raw = await res.json();
@@ -1155,7 +1155,7 @@ async function trocarSenha() {
     // Verificar senha atual
     const resVerif = await fetch(`${SUPA_URL}/rest/v1/rpc/login_usuario`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'apikey': SUPA_KEY, 'Authorization': `Bearer ${SUPA_KEY}` },
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPA_KEY },
       body: JSON.stringify({ p_email: usuario.email, p_senha: atual })
     });
     const dataVerif = await resVerif.json();
@@ -1167,7 +1167,7 @@ async function trocarSenha() {
     // Atualizar senha
     const res = await fetch(`${SUPA_URL}/rest/v1/rpc/atualizar_usuario`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'apikey': SUPA_KEY, 'Authorization': `Bearer ${SUPA_KEY}` },
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPA_KEY },
       body: JSON.stringify({
         p_id: usuario.id,
         p_nome: usuario.nome,
@@ -1221,7 +1221,7 @@ async function carregarUsuarios() {
   try {
     const res = await fetch(`${SUPA_URL}/rest/v1/rpc/listar_usuarios`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'apikey': SUPA_KEY, 'Authorization': `Bearer ${SUPA_KEY}` },
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPA_KEY },
       body: JSON.stringify({})
     });
     const raw = await res.json();
@@ -1293,14 +1293,14 @@ async function salvarUsuario() {
       if (senha) body.p_senha = senha;
       const res = await fetch(`${SUPA_URL}/rest/v1/rpc/atualizar_usuario`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'apikey': SUPA_KEY, 'Authorization': `Bearer ${SUPA_KEY}` },
+        headers: { 'Content-Type': 'application/json', 'apikey': SUPA_KEY },
         body: JSON.stringify(body)
       });
     } else {
       // Inserir via RPC
       const res = await fetch(`${SUPA_URL}/rest/v1/rpc/criar_usuario`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'apikey': SUPA_KEY, 'Authorization': `Bearer ${SUPA_KEY}` },
+        headers: { 'Content-Type': 'application/json', 'apikey': SUPA_KEY },
         body: JSON.stringify({ p_nome: nome, p_email: email, p_senha: senha, p_perfil: perfil })
       });
     }
@@ -1314,7 +1314,7 @@ async function toggleUsuario(id, ativo) {
   try {
     await fetch(`${SUPA_URL}/rest/v1/rpc/toggle_usuario_ativo`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'apikey': SUPA_KEY, 'Authorization': `Bearer ${SUPA_KEY}` },
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPA_KEY },
       body: JSON.stringify({ p_id: id, p_ativo: !ativo })
     });
     showToast(ativo ? 'Usuário desativado' : 'Usuário ativado', 'success');
